@@ -1,6 +1,6 @@
 # Redis-seminario
 
-Aplicação de demonstração de estratégias de cache com Redis e PostgreSQL. A API usa rotas orientadas a recursos; a estratégia de cache é selecionada por parâmetro de consulta para facilitar a comparação durante a demonstração.
+Aplicação de demonstração de estratégias de cache com Redis e PostgreSQL, A aplicação simula um pagina de adiministração de uma loja de informatica na parte de adicionar produtos. A API usa rotas orientadas a recursos; a estratégia de cache é selecionada por parâmetro de consulta para facilitar a comparação durante a demonstração.
 
 ## Requisitos
 
