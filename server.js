@@ -37,7 +37,7 @@ redisClient.on('connect', () => {
 
 redisClient.on('error', (err) => {
   isRedisConnected = false;
-  console.error('⚠️ Erro no Redis (modo fallback para PostgreSQL ativo):', err.message);
+  console.error('⚠️ Erro no Redis (modo fallback para PostgreSQL ativo):', err.message); // 
 });
 
 (async () => {
@@ -135,7 +135,7 @@ app.get('/api/produtos/:id', async (req, res) => {
     const start = performance.now();
     const cacheKey = `produto:${id}`;
     let produto;
-    let cacheStatus = 'BYPASS';
+    let cacheStatus = 'BYPASS'; // Indica que não houve consulta ao cache
     let ttlRestante = null;
     let nomeEstrategia = 'Sem Cache (Direto no PostgreSQL)';
 
@@ -146,20 +146,20 @@ app.get('/api/produtos/:id', async (req, res) => {
         if (cachedData) {
           produto = JSON.parse(cachedData);
           ttlRestante = await redisClient.ttl(cacheKey);
-          cacheStatus = 'HIT';
+          cacheStatus = 'HIT'; // Indica que houve consulta ao cache e encontrou
         }
       }
 
       if (!produto) {
         produto = await buscarProdutoNoBanco(id);
         if (produto && isRedisConnected) {
-          cacheStatus = 'MISS';
+          cacheStatus = 'MISS'; // Indica que houve consulta ao cache, mas não encontrou
           await redisClient.setEx(cacheKey, CACHE_TTL_SECONDS, JSON.stringify(produto));
           ttlRestante = CACHE_TTL_SECONDS;
         }
       }
     } else {
-      produto = await buscarProdutoNoBanco(id);
+      produto = await buscarProdutoNoBanco(id);//
     }
 
     if (!produto) {
