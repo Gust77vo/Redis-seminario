@@ -5,6 +5,7 @@ const { createClient } = require('redis');
 const path = require('path');
 
 const app = express();
+app.disable('etag');
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -49,6 +50,7 @@ const redisReady = (async () => {
 })();
 
 app.use('/api', async (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
   await redisReady;
   next();
 });
