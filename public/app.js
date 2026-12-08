@@ -76,7 +76,7 @@ async function executar(method, estrategia, body = null) {
 
   try {
     const url = `/api/produtos/${encodeURIComponent(id)}?estrategia=${encodeURIComponent(estrategia)}`;
-    const res = await fetch(url, options);
+    const res = await fetch(url, { ...options, cache: 'no-store' });
     const data = await lerRespostaJson(res);
 
     if (!res.ok) {
