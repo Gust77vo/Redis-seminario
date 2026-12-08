@@ -40,13 +40,18 @@ redisClient.on('error', (err) => {
   console.error('⚠️ Erro no Redis (modo fallback para PostgreSQL ativo):', err.message); // 
 });
 
-(async () => {
+const redisReady = (async () => {
   try {
     await redisClient.connect();
   } catch (err) {
     console.error('⚠️ Não foi possível conectar ao Redis na inicialização.');
   }
 })();
+
+app.use('/api', async (req, res, next) => {
+  await redisReady;
+  next();
+});
 
 // ============================================================================
 // 3. CONSULTAS AO BANCO DE DADOS (PostgreSQL / Neon)
