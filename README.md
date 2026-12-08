@@ -7,6 +7,7 @@ Aplicação de demonstração de estratégias de cache com Redis e PostgreSQL, A
 - Node.js 18 ou superior
 - PostgreSQL com uma tabela `produtos`
 - Redis (opcional; a aplicação continua consultando o PostgreSQL quando o Redis não está conectado)
+- Para a aplicação funcionar corretamente, pressione F12, selecione a aba Rede e desative o cache do navegador.
 
 ## Instalação e execução
 
